@@ -1,0 +1,17 @@
+server.port: 8003
+spring: 
+  application.name: mall-service
+  cloud: 
+    loadbalancer.nacos.enabled: true
+    nacos:
+      config:
+        file-extension: yml
+        serverAddr: nacos-server:8001
+        group: mall-service
+      discovery:
+        serverAddr: 127.0.0.1:8001
+#        group: mall-service
+  config:
+    import:
+      - optional:nacos:integrated-consumer.yaml
+      - optional:nacos:datasource-config.yaml

@@ -1,0 +1,17 @@
+server.port: 8002
+spring:
+  application:
+    name: inventory-service
+  cloud:
+    nacos:
+      instance: 
+        instanceId: inventory-service-${server.port}
+      discovery:
+        serverAddr: 127.0.0.1:8001
+logging:
+  file: logs/inventory.log
+  level:
+    root: INFO
+  pattern: 
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
