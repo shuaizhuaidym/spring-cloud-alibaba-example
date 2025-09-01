@@ -1,13 +1,22 @@
-server.port: 8002
+server: 
+  port: 8002
+service:
+  cfg:
+    delay: 300    
 spring:
   application:
     name: inventory-service
   cloud:
     nacos:
+      config:
+        # 配置中心地址
+        server-addr: 127.0.0.1:8001
+        namespace: ming-namespace-id
       instance: 
         instanceId: inventory-service-${server.port}
       discovery:
         serverAddr: 127.0.0.1:8001
+        namespace: ming-namespace-id
 logging:
   file: logs/inventory.log
   level:

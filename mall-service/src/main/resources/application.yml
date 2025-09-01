@@ -3,15 +3,55 @@ spring:
   application.name: mall-service
   cloud: 
     loadbalancer.nacos.enabled: true
-    nacos:
+    nacos: 
+      username: nacos
+      password: nacos
       config:
+        # 配置中心地址
+        server-addr: 127.0.0.1:8001
+        namespace: ming-namespace-id
+        # 配置文件格式
         file-extension: yml
-        serverAddr: nacos-server:8001
-        group: mall-service
       discovery:
-        serverAddr: 127.0.0.1:8001
-#        group: mall-service
+        server-addr: 127.0.0.1:8001
+        namespace: ming-namespace-id
+#       group: mall-service
+    sentinel:
+      # 配置 sentinel dashboard 地址
+      transport:
+        dashboard: 127.0.0.1:8007
+        port: 8006 # 会在应用对应的机器上启动一个 Http Server, 该 Server 会与 Sentinel 控制台做交互
+      # 服务启动直接建立心跳连接
+      eager: true
+      datasource:
+      # 名称任意, 代表数据源
+        mall-ds:
+          nacos:
+            # NacosDataSourceProperties.java 中定义 ${spring.cloud.nacos.discovery.server-addr}
+            server-addr: 127.0.0.1:8001
+            username: nacos
+            password: nacos
+            namespace: ming-namespace-id
+            dataId: mall-service-sentinel
+            groupId: DEFAULT_GROUP
+            data-type: json
+            # 规则类型: com.alibaba.cloud.sentinel.datasource.RuleType
+            # FlowRule 就是限流规则
+            rule-type: flow
   config:
     import:
       - optional:nacos:integrated-consumer.yaml
       - optional:nacos:datasource-config.yaml
+feign: 
+  sentinel.enabled: true
+  client: 
+    config: 
+      default:
+        connectTimeout: 1500
+        readTimeout: 1500
+logging: 
+  level: 
+    root: info
+    com.alibaba.nacos.client.logging.NacosLogging: WARN
+  pattern: 
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

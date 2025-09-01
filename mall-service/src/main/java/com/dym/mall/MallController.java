@@ -15,13 +15,13 @@ public class MallController {
     @Autowired
     private MallService mallService;
 
-    @GetMapping("/rgoods/{goodsid}")
+    @GetMapping("/rest/{goodsid}")
     public String rindex(@PathVariable String goodsid) {
         String rest = restTemplate.getForObject("http://inventory-service/storage/" + goodsid, String.class);
         return rest;
     }
 
-    @GetMapping("/fgoods/{goodsid}")
+    @GetMapping("/feign/{goodsid}")
     public String findex(@PathVariable String goodsid) {
         String rest = mallService.storage(goodsid);
         return rest;
