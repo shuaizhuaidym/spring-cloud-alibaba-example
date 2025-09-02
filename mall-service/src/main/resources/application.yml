@@ -15,7 +15,7 @@ spring:
       discovery:
         server-addr: 127.0.0.1:8001
         namespace: ming-namespace-id
-#       group: mall-service
+        group: DEFAULT_GROUP
     sentinel:
       # 配置 sentinel dashboard 地址
       transport:
