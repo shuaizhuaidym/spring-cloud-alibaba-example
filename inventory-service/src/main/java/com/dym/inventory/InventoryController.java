@@ -27,9 +27,9 @@ public class InventoryController {
     @GetMapping("/storage/{goodsid}")
     public String queryStorage(@PathVariable String goodsid) throws InterruptedException {
         logger.warn("\nNow system simulate delay: {} ms.",cfg.getDelay());
-        
-        Thread.sleep(cfg.getDelay());
-        
+        if (cfg.getDelay() > 0) {
+            Thread.sleep(cfg.getDelay());
+        }
         int store = ThreadLocalRandom.current().nextInt(1, 1988);
         return "<"+goodsid + ">[商品名称]:保温杯 [库存]:" + store;
     }
